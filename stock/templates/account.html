@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<div>
+    <h4>Денежные средства</h4>
+    {% for acc_currency in currencies %}
+    <div>{{ acc_currency.amount }} {{ acc_currency.sign }}</div>
+    {% empty %}
+    <div>У вас нет денежных средств</div>
+    {% endfor %}
+</div>
+
+<div style="margin-top: 20px;">
+    <h4>Акции</h4>
+    {% for acc_stock in stocks %}
+    <div>
+        {{ acc_stock.ticker }} - 
+        Количество: {{ acc_stock.amount }} шт. - 
+        Средняя цена покупки: {{ acc_stock.avg }}
+    </div>
+    {% empty %}
+    <div>У вас нет акций</div>
+    {% endfor %}
+</div>
+
+<div style="margin-top: 20px;">
+    <a href="{% url 'stock:list' %}">К списку акций</a>
+</div>
+{% endblock %}

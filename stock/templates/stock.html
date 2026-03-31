@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block content %}
+<div>
+    Акции {{ stock.name }} ({{ stock.ticker }}) 
+    <img src="{{ MEDIA_URL }}/{{ stock.logo }}" width="40" />
+</div>
+
+<div style="margin-top: 20px;">
+    <h5>Покупка акций</h5>
+    <form method="POST" action="{% url 'stock:buy' stock.pk %}">
+        {% csrf_token %}
+        {{ form }}
+        <button type="submit" style="margin-top: 10px;">Купить</button>
+    </form>
+</div>
+
+<div style="margin-top: 20px;">
+    <h5>Продажа акций</h5>
+    <form method="POST" action="{% url 'stock:sell' stock.pk %}">
+        {% csrf_token %}
+        <div>
+            <label>Цена за акцию:</label>
+            <input type="number" name="price" value="{{ stock.get_random_price }}" readonly>
+        </div>
+        <div style="margin-top: 10px;">
+            <label>Количество:</label>
+            <input type="number" name="amount" required>
+        </div>
+        <button type="submit" style="margin-top: 10px;">Продать</button>
+    </form>
+</div>
+
+<div style="margin-top: 20px;">
+    <a href="{% url 'stock:list' %}">Назад к списку</a>
+</div>
+{% endblock %}
